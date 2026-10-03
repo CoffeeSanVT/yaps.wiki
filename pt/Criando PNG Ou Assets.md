@@ -2,4 +2,4 @@ O que mais vai pesar no YAPS e a quantidade de expressões e assests/Itens q usa
 Para GiTubers a quantidade de frames impacta bastante o uso de VRAM(memoria de GPU) então por expressão tente usar no **máximo 30 frames** não tem problema passar disso mas e bom testar para garantir que esta tranquilo de rodar, você pode ir na aba de configuração a habilitar o overlay de performance para ter uma ideal de qual pesado o modelo esta.
 Os itens seguem a mesma logica do modelo quanto maior a resolução e quantidade de frames mais pesado vai ser, então se precisar deixar o mais leve possível vale diminuir a resolução deles antes de colocar no programa no geral **512x512** já e mais que suficiente para uma item mas em alguns casos pode usar ate **256x256**
 São recomendações você pode usar praticamente qualquer resolução ou quantidade de frames pro modelo ou pros itens mas vai afetar a performance do programa.
-![[performance_overlay.png]]
+![performance_overlay](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/performance_overlay.png?raw=true)

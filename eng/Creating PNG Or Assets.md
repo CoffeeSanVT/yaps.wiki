@@ -2,4 +2,4 @@ The main factors affecting performance in YAPS are the number of expressions and
 For GiTubers, the frame count significantly impacts VRAM (GPU memory) usage. Try to limit each expression to a **maximum of 30 frames** while exceeding this is possible, it is best to test to ensure smooth performance. You can enable the performance overlay in the settings tab to get an idea of ​​how resource intensive the model is.
 Items follow the same logic as the model, higher resolution and frame counts increase the load. If you need to keep the model as lightweight as possible, consider reducing item resolutions before importing them into the program. Generally, **512x512** is more than enough for an item, though in some cases, **256x256** may suffice.
 These are merely recommendations, you can use virtually any resolution or frame count for the model or items, but doing so will affect the program's performance.
-![[performance_overlay.png]]
+![performance_overlay](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/performance_overlay.png?raw=true)

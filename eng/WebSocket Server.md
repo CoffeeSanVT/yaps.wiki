@@ -13,14 +13,14 @@ Here is the list of functions you can use:
 | `apply_preset` | preset name (exact) | `{"status":"ok","preset"}`                     |
 
 In the WebSocket section of the settings, you will find a list of commands specific to your model.
-![[websocket_callable.png]]
+![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)
 
 ## Streamer Bot
 To connect with Streamer.Bot, you need to add YAPS to the connection. To do this, go to `Server/Clients -> Custom WebSocket Clients` then right click on the empty space and click the add button.
-![[streamerBot_connection.png]]
+![streamerBot_connection](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_connection.png?raw=true)
 
 In the Endpoint field, enter the URL shown in the YAPS settings. The default is `ws://127.0.0.1:19190`
-![[streamerBot_client_config.png]]
+![streamerBot_client_config](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_client_config.png?raw=true)
 
 Now, to activate something within YAPS, you need to use an `Execute C# Code` sub-action and, inside the `Execute` function, the code should look like this:
 ```c#
@@ -39,4 +39,4 @@ public class CPHInline
     }
 }
 ```
-![[streamerBot_websocket_index.png]]
+![streamerBot_websocket_index](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_websocket_index.png?raw=true)
