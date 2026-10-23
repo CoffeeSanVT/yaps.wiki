@@ -26,7 +26,7 @@ Silencio/
 
 Se você tem uma imagem de olho fechando e quer usar pra ter uma animação de piscar só precisar adicionar no final do nome do arquivo `_close_eyes` ou `_blink` ficaria algo assim o nome do arquivo `sad_silence_close_eyes.png` então fica como `<Nome da Expressão>_<talking ou silence>_<close_eyes ou blink>`
 >[!TIP]
->Se precisar deixar seu modelo o mais leve possível ou para você ou um cliente de uma olhada na pagina [Optimização Do Seu Modelo](https://github.com/CoffeeSanVT/YAPS/wiki/Optimiza%C3%A7%C3%A3o-Do-Seu-Modelo) para ter recomendações de resolução para suas imagens e máximo de frames para animações
+>Se precisar deixar seu modelo o mais leve possível ou para você ou um cliente de uma olhada na pagina [Optimização Do Seu Modelo](https://github.com/CoffeeSanVT/YAPS/wiki/Guia-Inicial#preparando-as-imagens) para ter recomendações de resolução para suas imagens e máximo de frames para animações
 
 ## Usando O YAPS
 ![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
