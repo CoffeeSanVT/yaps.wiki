@@ -30,7 +30,7 @@ Se você tem uma imagem de olho fechando e quer usar pra ter uma animação de p
 
 ## Usando O YAPS
 ![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
-Quando abrir o programa so vai precisar clicar em create para criar o seu modelo depois selecione suas imagens e se seguiu a [estrutura falada antes](https://github.com/CoffeeSanVT/YAPS/wiki/Optimiza%C3%A7%C3%A3o-Do-Seu-Modelo) o YAPS vai configurar seu modelo automaticamente e você só vai precisar configurar seus atalhos ou resgates.
+Quando abrir o programa so vai precisar clicar em create para criar o seu modelo depois selecione suas imagens e se seguiu a [estrutura falada antes](https://github.com/CoffeeSanVT/YAPS/wiki/Guia-Inicial#preparando-as-imagens) o YAPS vai configurar seu modelo automaticamente e você só vai precisar configurar seus atalhos ou resgates.
 
 Agora o seu modelo vai parecer na tela dentro da sua cena na parte inferior da tela tem a barra com cada menu do programa.
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
