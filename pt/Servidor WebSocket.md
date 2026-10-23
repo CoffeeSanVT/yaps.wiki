@@ -1,16 +1,16 @@
 O YAPS possui um servidor WebSocket para outros programas poderem interagir com o seu png, como o [Streamer.Bot](https://streamer.bot/), ou dispositivos na mesma rede, possam ativar coisas dentro do programa, por padrão, ele roda na porta 19190.
 Essa e a lista de funções que pode usar:
 
-| Comando        | Argumento              | Resposta                                       |
-| -------------- | ---------------------- | ---------------------------------------------- |
-| `get_states`   | —                      | `["Silence","Talking","Talking/X"]`            |
-| `set_state`    | caminho do estado      | `{"status":"ok","state":"Talking/X"}` (toggle) |
-| `get_emotions` | —                      | `{"status":"ok","emotions":[...]}`             |
-| `set_emotion`  | nome da emoção         | `{"status":"ok","emotion":"x"}`                |
-| `get_items`    | —                      | `[{"name","enabled"}]`                         |
-| `set_item`     | nome do item (exato)   | `{"status":"ok","item","enabled"}` (toggle)    |
-| `get_presets`  | —                      | `["Preset 1",...]`                             |
-| `apply_preset` | nome do preset (exato) | `{"status":"ok","preset"}`                     |
+| Comando        | Argumento         | Resposta                                       |
+| -------------- | ----------------- | ---------------------------------------------- |
+| `get_states`   | —                 | `["Silence","Talking","Talking/X"]`            |
+| `set_state`    | caminho do estado | `{"status":"ok","state":"Talking/X"}` (toggle) |
+| `get_emotions` | —                 | `{"status":"ok","emotions":[...]}`             |
+| `set_emotion`  | nome da emoção    | `{"status":"ok","emotion":"x"}`                |
+| `get_items`    | —                 | `[{"name","enabled"}]`                         |
+| `set_item`     | nome do item      | `{"status":"ok","item","enabled"}` (toggle)    |
+| `get_presets`  | —                 | `["Preset 1",...]`                             |
+| `apply_preset` | nome do preset    | `{"status":"ok","preset"}`                     |
 
 Na parte de WebSocket nas configurações tem a lista com os comandos específicos do seu modelo.
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)

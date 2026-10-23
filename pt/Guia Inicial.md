@@ -1,21 +1,54 @@
+## Preparando As Imagens
+Antes de começar a usar o YAPS e importante organizar suas imagens para o programa conseguir configurar tudo automaticamente, para isso o nome das imagens deve seguir esse padrão `<Nome Da Expressão>_<talking ou silence>`, vc vai colocar o **talking** no final para a imagem de boca aberta e**silence** na imagem de boca fechada. Para as imagens que são o estado padrão você precisar usar **talking** e **silence** sozinhos no nome do arquivo ficaria algo assim
+```
+Imagens do modelo/
+├── talking.png              # Falando (obrigatório)
+├── silence.png              # Calado (obrigatório)
+├── happy_talking.png        
+├── happy_silence.png        
+├── sleepy.png              
+└── ...
+```
+>[!NOTE]
+>O YAPS tem suporte para esses formatos **png, apng, webp, webm e gif**
+
+o YAPS organiza as emoções dessa forma, se uma imagem não tiver ela vai automaticamente para o **silence**. No exemplo abaixo se você ativar a emoção **sleepy** e falar algo no microfone a imagem que vai aparecer e a padrão do falando ou seja a **talking.png** na configuração da expressão pode marcar para isso não acontece caso queira
+```
+Falando/
+├── default   # talking.png
+└── happy     # happy_talking.png
+
+Silencio/
+├── default   # silence.png
+├── happy     # happy_silence.png
+└── sleepy    # sleepy.png
+```
+
+Se você tem uma imagem de olho fechando e quer usar pra ter uma animação de piscar só precisar adicionar no final do nome do arquivo `_close_eyes` ou `_blink` ficaria algo assim o nome do arquivo `sad_silence_close_eyes.png` então fica como `<Nome da Expressão>_<talking ou silence>_<close_eyes ou blink>`
+>[!TIP]
+>Se precisar deixar seu modelo o mais leve possível ou para você ou um cliente de uma olhada na pagina [Optimização Do Seu Modelo](https://github.com/CoffeeSanVT/YAPS/wiki/Optimizacao-Do-Seu-Modelo) para ter recomendações de resolução para suas imagens e maximo de frames para animções
+
+## Usando O YAPS
 ![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
-Quando abrir o programa para começar a usar vc vai precisar de no mínimo uma imagem sendo ela **PNG, WEBP ou Gif**, pra criar o seu modelo só clicar no botão de criar e seleciona as imagens. Se nomear as imagens como **`Silence` ou `Talking`** o YAPS vai configurar automaticamente para usar as imagens certas quando estiver falando ou parar de falar, se tiver outras excreções para pegar a configuração automática dever padrão  **`<nome da expressão>_Talking`  `<nome da expressão>_Silence`** que quando entrar na cena vai estar tudo configurando
+Quando abrir o programa so vai precisar clicar em create para criar o seu modelo depois selecione suas imagens e se seguiu a [estrutura falada antes](#Preparando As Imagens) o YAPS vai configurar seu modelo automaticamente e você só vai precisar configurar seus atalhos ou resgates.
+
+Agora o seu modelo vai parecer na tela dentro da sua cena na parte inferior da tela tem a barra com cada menu do programa.
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
 
-Quando carregar a cena essa e a tela que pode continuar configurando seu modelo, a primeira opção e a configuração do modelo nessa aba e onde pode mexer na posição do  modelo, mexer nos efeitos de quando troca de expressão, e configurar os atalhos para trocar as expressões.
-![model.png](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/model.png?raw=true)
+No primeiro ícone e onde fica a configuração geral do seu modelo e aqui pode pode mexer na posição dele na tela, criar posições predefinidas, configurar o atalho para cada expressão e mais algumas coisas 
+![model](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/model.png?raw=true)
 
-O segundo ícone na barra e onde pode editar cada expressão, adicionar uma nova ou mexer no tempo de transição entre cada expressão e o frame rate delas se tiver usando um GifTuber. Para adicionar Manualmente uma expressão precisa que as 2 imagens tenha o mesmo nome, então pode adicionar a imagem de boca aberta no Falando e a de boca fechada no Silencio. Também tem a opção de sobrescrever um estado por exemplo, Tenho uma expressão que esta só no Silencio posso marcar para sobrescrever o Falando então quando essa expressão estiver ativa quando eu falar não vai trocar a imagem, se essa opção estiver desligada e não tiver a expressão no falado o programa vai tentar usar a imagem padrão.
+O segundo ícone server para configurar cada expressão e animação do seu modelo, como havia falando antes se quiser que alguma expressão sobrescreva o a imagem de falando ou de silencio e aqui onde pode fazer isso, e também pode alterar a velocidade da animação ou alterar a velocidade de transição entre as expressões
 ![expressions](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/expressions.png?raw=true)
 
-O Terceiro ícone e onde fica os assets/itens que você importar para dentro do programa para isso e só arrastar uma imagem ou gif para a janela do YAPS que o asset vai ser criando na sua cena
+Agora o terceiro ícone e onde pode configurar os assets, imagens ou gifs que importar pro YAPS, para importar algo só precisar arrastar para dentro do programa que vai criar um item na sua cena pode clicar e arrastar ele para alterar a posição e usar o scroll do mouse para aumentar ou diminuir o tamanho, no painel de cada item também pode mexer nessas opções e configurar atalhos para ativar ele e quanto tempo ele fica na tela
 ![assets](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/assets.png?raw=true)
 
-E por ultimo e a aba de configurações onde pode trocar o tamanho da janela ou o limite de FPS do programa, configurar o seu microfone e fazer a conexão com a twitch
+Por ultimo e o painel de configurações onde pode trocar a resolução do programa, configurar o seu microfone alterar o limite de FPS dentre outras coisas
 ![settings](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/settings.png?raw=true)
 
-### Backup ou Distribuição 
-Na pasta do programa tem uma pasta com nome de **`model`** todos os modelos ficam lá junto com os itens da cena de cada uma para fazer o seu backup ou enviar o modelo para alguém só precisa zipar ou copiar a pasta dele e salvar onde achar melhor, quando for restaurar ou importar um modelo ja configurando so colocar a pasta dele dentro da **`model`**
+>[!TIP]
+>Recomendo deixar a resolução em 1280x720 que e a resolução padrão, por que vai puxar menos da sua placa de vídeo mas fique a vontade para aumentar caso ache necessário  
 
-## Performance
-O qual pesado o YAPS pode ficar vai depender do qual complexo e a sua cena como quantidade de expressões, quantos frames cada expressão tem, quantos itens/assets tem ativo e a resolução de cada uma dessas imagens, na pagina [[Criando PNG Ou Assets]] tem algumas recomendações para deixar o modelo e sua cena o mais leve possível, pode ativar o overlay de performance para ter uma de como esta o peso da cena, também pode ativar a compressão de texturas que vai diminuir o uso de VRAM(memoria da GPU) mas pode aumentar um pouco o uso do processador dependendo do seu PC
+## Exportando Modelo
+Se precisar passar um modelo pronto para alguém ou fazer backup do seu na pasta do YAPS existe a uma pasta chamada **models** dentro dela vai ter os arquivos de cada modelo só precisa zipar a pasta do modelo quer você quer e salvar em algum lugar ou enviar para alguém e para carregar o modelo e só extrair o zip dentro da pasta **models** com o programa fechado

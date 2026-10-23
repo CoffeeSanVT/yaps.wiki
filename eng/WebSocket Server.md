@@ -1,16 +1,16 @@
 YAPS features a WebSocket server that allows other programs such as [Streamer.Bot](https://streamer.bot/) or devices on the same network to trigger actions inside the application, by default, it runs on port 19190.
 Here is the list of functions you can use:
 
-| Command        | Argument            | Answer                                         |
-| -------------- | ------------------- | ---------------------------------------------- |
-| `get_states`   | —                   | `["Silence","Talking","Talking/X"]`            |
-| `set_state`    | state path          | `{"status":"ok","state":"Talking/X"}` (toggle) |
-| `get_emotions` | —                   | `{"status":"ok","emotions":[...]}`             |
-| `set_emotion`  | emotion name        | `{"status":"ok","emotion":"x"}`                |
-| `get_items`    | —                   | `[{"name","enabled"}]`                         |
-| `set_item`     | item name (exact)   | `{"status":"ok","item","enabled"}` (toggle)    |
-| `get_presets`  | —                   | `["Preset 1",...]`                             |
-| `apply_preset` | preset name (exact) | `{"status":"ok","preset"}`                     |
+| Command        | Argument     | Answer                                         |
+| -------------- | ------------ | ---------------------------------------------- |
+| `get_states`   | —            | `["Silence","Talking","Talking/X"]`            |
+| `set_state`    | state path   | `{"status":"ok","state":"Talking/X"}` (toggle) |
+| `get_emotions` | —            | `{"status":"ok","emotions":[...]}`             |
+| `set_emotion`  | emotion name | `{"status":"ok","emotion":"x"}`                |
+| `get_items`    | —            | `[{"name","enabled"}]`                         |
+| `set_item`     | item name    | `{"status":"ok","item","enabled"}` (toggle)    |
+| `get_presets`  | —            | `["Preset 1",...]`                             |
+| `apply_preset` | preset name  | `{"status":"ok","preset"}`                     |
 
 In the WebSocket section of the settings, you will find a list of commands specific to your model.
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)

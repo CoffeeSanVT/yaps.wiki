@@ -1,21 +1,54 @@
+## Preparing TheImages
+Before you start using YAPS, it is important to organize your images so that the program can configure everything automatically. To do this, the image filenames must follow this pattern `<Expression Name>_<talking or silence>`. You should use **talking** for the image with the mouth open and **silence** for the image with the mouth closed. For images representing the default state, you simply use **talking** or **silence** on their own in the filename; it would look something like this
+```
+Model Imagens/
+├── talking.png              # Required
+├── silence.png              # Required
+├── happy_talking.png        
+├── happy_silence.png        
+├── sleepy.png              
+└── ...
+```
+>[!NOTE]
+>YAPS supports the following formats: **png, apng, webp, webm, and gif**
+
+YAPS organizes emotions in this way if an image is not assigned to a specific emotion, it automatically defaults to **silence**. In the example below, if you activate the **sleepy** emotion and speak into the microphone, the image that will appear is the default talking image that is, **talking.png**. You can adjust the expression settings if you would like to prevent this from happening
+```
+Talking/
+├── default   # talking.png
+└── happy     # happy_talking.png
+
+Silence/
+├── default   # silence.png
+├── happy     # happy_silence.png
+└── sleepy    # sleepy.png
+```
+
+If you have an image of eyes closing and want to use it to create a blinking animation, simply add `_close_eyes` or `_blink` to the end of the filename for example, `sad_silence_close_eyes.png`. The format should be: `<Expression Name>_<talking or silence>_<close_eyes or blink>`
+>[!TIP]
+>If you need to make your model as lightweight as possible whether for yourself or for a client take a look at the [Model Optimization](https://github.com/CoffeeSanVT/YAPS/wiki/Model-Optimization) page for recommendations on image resolution and the maximum number of frames for animations
+
+## Using YAPS
 ![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
-When you open the program to get started, you will need at least one image in **PNG, WEBP, or GIF**. To create your model, simply click the create button and select the images. If you name the images **`Silence`** or **`Talking`**, YAPS will automatically configure them to switch correctly between speaking and not speaking. For other expressions to be set up automatically, use the standard naming convention **`<expression_name>_Talking`** and **`<expression_name>_Silence`**, this ensures everything is properly configured when you load the scene.
+When you open the program, simply click Create to set up your model. Then, select your images if you have followed the [previously mentioned structure](#Preparing-The-Images), YAPS will automatically configure your model, leaving you only to set up your shortcuts or triggers
+
+Your model will now appear on the screen within your scene;at the bottom of the screen, you will find a bar containing each of the program's menus
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
 
-When the scene loads, this is the screen where you can continue configuring your model. The first option is the model configuration, in this tab you can adjust the model's position, tweak the effects that play when changing expressions, and set up shortcuts for switching expressions.
-![model.png](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/model.png?raw=true)
+The first icon contains the general settings for your model. Here, you can adjust its position on the screen, create preset positions, configure shortcuts for each expression, and more.
+![model](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/model.png?raw=true)
 
-The second icon on the bar is where you can edit each expression, add a new one, or adjust the transition timing and frame rate (if using a GifTuber). To add an expression manually, both images must share the same name, you can then assign the open mouth image to the Talking state and the closed mouth image to the Silence state. There is also an option to override a state for example, if you have an expression assigned only to Silence, you can set it to override Talking so that the image doesn't change when you talk while that expression is active, if this option is disabled and there is no specific expression for the Talking state, the program will attempt to use the default image.
+The second icon is used to configure each expression and animation for your model. As mentioned earlier, if you want a specific expression to override the talking or silence state, this is where you can set that up. You can also adjust the animation speed or the transition speed between different expressions.
 ![expressions](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/expressions.png?raw=true)
 
-The third icon is where the assets or items you import into the program are located, simply drag an image or GIF into the YAPS window, and the asset will be created in your scene.
+The third icon is where you can configure the assets such as images or gifs that you import into YAPS. To import an item, simply drag and drop it into the program this will create an object in your scene. You can click and drag the item to change its position, and use your mouse scroll wheel to increase or decrease its size. In the panel for each individual item, you can also adjust these settings, as well as configure shortcuts to trigger the item and set how long it remains on screen
 ![assets](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/assets.png?raw=true)
 
-And finally, the third icon is the settings tab, where you can change the window size or the program's FPS limit, configure your microphone, and connect to Twitch.
+Lastly, there is the settings panel, where you can change the program's resolution, configure your microphone, adjust the FPS limit, and more
 ![settings](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/settings.png?raw=true)
 
-### Backup or Distribution
-The program directory contains a folder named **`model`**, where all models are stored along with their respective scene items. To back up or share a model, simply zip or copy its folder and save it wherever you prefer, when restoring or importing a pre-configured model, just place its folder inside the **`model`** folder.
+>[!TIP]
+>I recommend keeping the resolution at 1280x720 the default setting as it will be less demanding on your graphics card; however, feel free to increase it if you find it necessary
 
-## Performance
-How resource intensive YAPS becomes depends on the complexity of your scene such as the number of expressions, the frame count for each expression, the number of active items or assets and the resolution of those images. The [[Creating PNG Or Assets]] page offers recommendations for keeping the model and scene as lightweight as possible. You can enable the performance overlay to see the scene's resource load, and you can also activate texture compression, this reduces VRAM (GPU memory) usage but may slightly increase CPU usage, depending on your PC.
+## Exporting a Model
+If you need to share a finished model with someone or back up your own, look in the YAPS directory for a folder named **models**. Inside, you will find the files for each individual model. Simply zip the folder for the model you wish to save or share. To load a model, extract the zip file into the **models** folder while the program is closed
