@@ -32,7 +32,7 @@ If you have an image of eyes closing and want to use it to create a blinking ani
 ![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
 When you open the program, simply click Create to set up your model. Then, select your images if you have followed the [previously mentioned structure](https://github.com/CoffeeSanVT/YAPS/wiki/Starter-Guide#preparing-theimages), YAPS will automatically configure your model, leaving you only to set up your shortcuts or triggers
 
-Your model will now appear on the screen within your scene;at the bottom of the screen, you will find a bar containing each of the program's menus
+Your model will now appear on the screen within your scene, on the bottom of the screen, you will find a bar containing each panel you can configure your model
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
 
 The first icon contains the general settings for your model. Here, you can adjust its position on the screen, create preset positions, configure shortcuts for each expression, and more.
