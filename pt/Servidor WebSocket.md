@@ -11,6 +11,9 @@ Essa e a lista de funções que pode usar:
 | `set_item`     | nome do item      | `{"status":"ok","item","enabled"}` (toggle)    |
 | `get_presets`  | —                 | `["Preset 1",...]`                             |
 | `apply_preset` | nome do preset    | `{"status":"ok","preset"}`                     |
+>[!NOTE]
+>Os comandos de set também pode passar o estado especifico quer quer por exemplo
+>`set_emotion:Happy:true` ou `set_item:head_pat:false` essa parâmetro extra e completamente opcional sem ele o comando vai ter o comportamento de toggle
 
 Na parte de WebSocket nas configurações tem a lista com os comandos específicos do seu modelo.
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)

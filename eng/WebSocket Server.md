@@ -11,6 +11,8 @@ Here is the list of functions you can use:
 | `set_item`     | item name    | `{"status":"ok","item","enabled"}` (toggle)    |
 | `get_presets`  | —            | `["Preset 1",...]`                             |
 | `apply_preset` | preset name  | `{"status":"ok","preset"}`                     |
+>[!NOTE]
+>The set commands can also accept a specific state for example, `set_emotion:Happy:true` or `set_item:head_pat:false`. This extra parameter is entirely optional; if omitted, the command will function as a toggle
 
 In the WebSocket section of the settings, you will find a list of commands specific to your model.
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)
