@@ -38,7 +38,7 @@ Agora o seu modelo vai parecer na tela dentro da sua cena na parte inferior da t
 No primeiro ícone e onde fica a configuração geral do seu modelo e aqui pode pode mexer na posição dele na tela, criar posições predefinidas, configurar o atalho para cada expressão e mais algumas coisas 
 ![model](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/model.png?raw=true)
 
-O segundo ícone server para configurar cada expressão e animação do seu modelo, como havia falando antes se quiser que alguma expressão sobrescreva o a imagem de falando ou de silencio e aqui onde pode fazer isso, e também pode alterar a velocidade da animação ou alterar a velocidade de transição entre as expressões
+O segundo ícone serve para configurar cada expressão e animação do seu modelo, como havia falando antes se quiser que alguma expressão sobrescreva o a imagem de falando ou de silencio e aqui onde pode fazer isso, e também pode alterar a velocidade da animação ou alterar a velocidade de transição entre as expressões
 ![expressions](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/expressions.png?raw=true)
 
 Agora o terceiro ícone e onde pode configurar os assets, imagens ou gifs que importar pro YAPS, para importar algo só precisar arrastar para dentro do programa que vai criar um item na sua cena pode clicar e arrastar ele para alterar a posição e usar o scroll do mouse para aumentar ou diminuir o tamanho, no painel de cada item também pode mexer nessas opções e configurar atalhos para ativar ele e quanto tempo ele fica na tela
