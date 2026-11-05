@@ -1,5 +1,5 @@
 ## Preparando As Imagens
-Antes de começar a usar o YAPS e importante organizar suas imagens para o programa conseguir configurar tudo automaticamente, para isso o nome das imagens deve seguir esse padrão `<Nome Da Expressão>_<talking ou silence>`, vc vai colocar o **talking** no final para a imagem de boca aberta e**silence** na imagem de boca fechada. Para as imagens que são o estado padrão você precisar usar **talking** e **silence** sozinhos no nome do arquivo ficaria algo assim
+Antes de começar a usar o YAPS e importante organizar suas imagens para o programa conseguir configurar tudo automaticamente, para isso o nome das imagens deve seguir esse padrão `<Nome Da Expressão>_<talking ou silence>`, vc vai colocar o **talking** no final para a imagem de boca aberta e **silence** na imagem de boca fechada. Para as imagens que são o estado padrão você precisar usar **talking** e **silence** sozinhos no nome do arquivo ficaria algo assim
 ```
 Imagens do modelo/
 ├── talking.png              # Falando (obrigatório)
