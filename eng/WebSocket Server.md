@@ -1,21 +1,110 @@
 YAPS features a WebSocket server that allows other programs such as [Streamer.Bot](https://streamer.bot/) or devices on the same network to trigger actions inside the application, by default, it runs on port 19190.
 Here is the list of functions you can use:
 
-| Command        | Argument     | Answer                                         |
-| -------------- | ------------ | ---------------------------------------------- |
-| `get_states`   | —            | `["Silence","Talking","Talking/X"]`            |
-| `set_state`    | state path   | `{"status":"ok","state":"Talking/X"}` (toggle) |
-| `get_emotions` | —            | `{"status":"ok","emotions":[...]}`             |
-| `set_emotion`  | emotion name | `{"status":"ok","emotion":"x"}`                |
-| `get_items`    | —            | `[{"name","enabled"}]`                         |
-| `set_item`     | item name    | `{"status":"ok","item","enabled"}` (toggle)    |
-| `get_presets`  | —            | `["Preset 1",...]`                             |
-| `apply_preset` | preset name  | `{"status":"ok","preset"}`                     |
->[!NOTE]
->The set commands can also accept a specific state for example, `set_emotion:Happy:true` or `set_item:head_pat:false`. This extra parameter is entirely optional; if omitted, the command will function as a toggle
-
 In the WebSocket section of the settings, you will find a list of commands specific to your model.
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)
+
+## Commands
+
+### `get_emotions`
+
+Lists the model's emotions
+
+```
+> get_emotions
+{"status": "ok", "emotions": ["happy", "anger", "sad"]}
+```
+
+### `set_emotion:<name>`
+
+Activates or deactivates an emotion functions as a **toggle** by default
+
+```
+> set_emotion:happy
+{"status": "ok", "emotion": "happy"}
+
+> set_emotion:happy
+{"status": "ok", "emotion": ""}
+
+> set_emotion:nope
+{"status": "error", "message": "emotion not found: nope (unknown emotion: nope)"}
+```
+
+### `get_items`
+
+Lists the model's accessories and their visibility status
+
+```
+> get_items
+{"status": "ok", "items": [{"name": "hat", "enabled": false}, {"name": "glasses", "enabled": true}]}
+```
+
+### `set_item:<name>`
+
+Activates or deactivates an item's visibility the name must match the one in the scene
+
+```
+> set_item:hat
+{"status": "ok", "item": "hat", "enabled": true}
+
+> set_item:hat
+{"status": "ok", "item": "hat", "enabled": false}
+```
+
+### `get_presets`
+
+Lists the names of the model's saved positions
+
+```
+> get_presets
+{"status": "ok", "presets": ["Preset 1","CloseUp"]}
+```
+
+If no model is loaded, it returns `{"status": "error", "message": "no model loaded"}`
+
+### `apply_preset:<name>`
+
+Applies the postion preset
+
+```
+> apply_preset:CloseUp
+{"status": "ok", "preset": "CloseUp"}
+
+> apply_preset:nope
+{"status": "error", "message": "preset not found: nope"}
+```
+
+### `get_flip`
+
+Returns the current horizontal flip state of the model
+
+```
+> get_flip
+{"status": "ok", "flip": false}
+```
+
+### `set_flip`
+
+Controls the **horizontal flip** of the model (mirroring the model)
+
+```
+> set_flip
+{"status": "ok", "flip": true}
+
+> set_flip
+{"status": "ok", "flip": false}
+```
+- Items attached to the model will also be mirrored
+
+### Optional values
+
+The setters `set_emotion`, `set_item`, and `set_flip` accept an **optional boolean value** after the argument, separated by a colon (`:`)
+
+```
+set_emotion:happy:true
+set_item:hat:false
+set_flip:on
+```
 
 ## Streamer Bot
 To connect with Streamer.Bot, you need to add YAPS to the connection. To do this, go to `Server/Clients -> Custom WebSocket Clients` then right click on the empty space and click the add button.
@@ -33,12 +122,13 @@ public class CPHInline
     public bool Execute()
     {
 
-        CPH.WebsocketSend("command");
+        CPH.WebsocketSend("set_emotion:happy");
 		// Or use this variation if you have other WebSocket clients registered with StreamerBot. The value starts at 0.
-		CPH.WebsocketSend("command", 0);
+		CPH.WebsocketSend("set_emotion:happy", 0);
 
         return true;
     }
 }
 ```
 ![streamerBot_websocket_index](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_websocket_index.png?raw=true)
+
