@@ -96,6 +96,54 @@ Controls the **horizontal flip** of the model (mirroring the model)
 ```
 - Items attached to the model will also be mirrored
 
+### `set_position:<axis>:<value>`
+
+Sets the model's position, **one axis at a time**. `axis` can be `x` or `y`, and `value` is a decimal number (in a range: `-1` to `1`).
+
+```
+> set_position:x:0.5
+{"status": "ok", "axis": "x", "position": {"x": 0.5, "y": 0.0}}
+
+> set_position:y:-0.3
+{"status": "ok", "axis": "y", "position": {"x": 0.5, "y": -0.3}}
+
+> set_position:z:0.5
+{"status": "error", "message": "invalid position argument: z:0.5"}
+
+> set_position:x:abc
+{"status": "error", "message": "invalid position argument: x:abc"}
+```
+
+### `set_rotation:<angle>`
+
+Sets the **model's rotation in degrees** (the value must be between `360` and `-360`).
+
+```
+> set_rotation:45
+{"status": "ok", "rotation": 45}
+
+> set_rotation:-12.5
+{"status": "ok", "rotation": -12.5}
+
+> set_rotation:abc
+{"status": "error", "message": "invalid rotation value: abc"}
+```
+
+### `set_size:<value>`
+
+Sets the **zoom/scale** of the model.
+
+```
+> set_size:1.5
+{"status": "ok", "size": 1.5}
+
+> set_size:0
+{"status": "ok", "size": 0}
+
+> set_size:abc
+{"status": "error", "message": "invalid size value: abc"}
+```
+
 ### Optional values
 
 The setters `set_emotion`, `set_item`, and `set_flip` accept an **optional boolean value** after the argument, separated by a colon (`:`)

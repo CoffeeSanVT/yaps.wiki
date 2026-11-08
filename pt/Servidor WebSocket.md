@@ -96,6 +96,54 @@ Controla o **flip horizontal** do modelo (espelhamento do modelo)
 ```
 - Itens fixados ao modelo acompanham o espelhamento.
 
+### `set_position:<eixo>:<valor>`
+
+Define a posição do modelo em **um eixo por vez**. `eixo` é `x` ou `y`, `valor` é um número decimal (deve ser um valor de `1` a `-1`).
+
+```
+> set_position:x:0.5
+{"status": "ok", "axis": "x", "position": {"x": 0.5, "y": 0.0}}
+
+> set_position:y:-0.3
+{"status": "ok", "axis": "y", "position": {"x": 0.5, "y": -0.3}}
+
+> set_position:z:0.5
+{"status": "error", "message": "invalid position argument: z:0.5"}
+
+> set_position:x:abc
+{"status": "error", "message": "invalid position argument: x:abc"}
+```
+
+### `set_rotation:<ângulo>`
+
+Define a **rotação do modelo em graus** (deve ser um valor de `360` a `-360`)
+
+```
+> set_rotation:45
+{"status": "ok", "rotation": 45}
+
+> set_rotation:-12.5
+{"status": "ok", "rotation": -12.5}
+
+> set_rotation:abc
+{"status": "error", "message": "invalid rotation value: abc"}
+```
+
+### `set_size:<valor>`
+
+Define o **zoom/escala** do modelo
+
+```
+> set_size:1.5
+{"status": "ok", "size": 1.5}
+
+> set_size:0
+{"status": "ok", "size": 0}
+
+> set_size:abc
+{"status": "error", "message": "invalid size value: abc"}
+```
+
 ### Valores opcionais
 
 Os setters `set_emotion`, `set_item` e `set_flip` aceitam um **valor booleano opcional** após o argumento, separado por `:`:
