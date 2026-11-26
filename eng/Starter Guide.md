@@ -1,37 +1,13 @@
-## Preparing TheImages
-Before you start using YAPS, it is important to organize your images so that the program can configure everything automatically. To do this, the image filenames must follow this pattern `<Expression Name>_<talking or silence>`. You should use **talking** for the image with the mouth open and **silence** for the image with the mouth closed. For images representing the default state, you simply use **talking** or **silence** on their own in the filename; it would look something like this
-```
-Model Imagens/
-├── talking.png              # Required
-├── silence.png              # Required
-├── happy_talking.png        
-├── happy_silence.png        
-├── sleepy.png              
-└── ...
-```
->[!NOTE]
->YAPS supports the following formats: **png, apng, webp, webm, and gif**
+When you open YAPS to create your model, you just need to click the create button and select your images.
+After that, you will enter the creation screen, where you can create your expressions and specify which image each one will use. These images can be **GIFs, APNG, or WebP**.
+![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/create-model.png?raw=true)
 
-YAPS organizes emotions in this way if an image is not assigned to a specific emotion, it automatically defaults to **silence**. In the example below, if you activate the **sleepy** emotion and speak into the microphone, the image that will appear is the default talking image that is, **talking.png**. You can adjust the expression settings if you would like to prevent this from happening
-```
-Talking/
-├── default   # talking.png
-└── happy     # happy_talking.png
+In the example above, I named each image based on the expression it represents and the state of that emotion. By doing this, when you reach the creation screen, the program automatically creates your expressions and configures their images. You just need to check if everything is correct. To do the automatic setup, you have to follow this rule in the file names: **`<Expression Name>_<talking or silence>`** for expressions, and for neutral images, you should use the name `talking` for the open mouth image and `silence` for the closed mouth image.
 
-Silence/
-├── default   # silence.png
-├── happy     # happy_silence.png
-└── sleepy    # sleepy.png
-```
-
-If you have an image of eyes closing and want to use it to create a blinking animation, simply add `_close_eyes` or `_blink` to the end of the filename for example, `sad_silence_close_eyes.png`. The format should be: `<Expression Name>_<talking or silence>_<close_eyes or blink>`
 >[!TIP]
 >If you need to make your model as lightweight as possible whether for yourself or for a client take a look at the [Model Optimization](https://github.com/CoffeeSanVT/YAPS/wiki/Model-Optimization) page for recommendations on image resolution and the maximum number of frames for animations
 
 ## Using YAPS
-![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
-When you open the program, simply click Create to set up your model. Then, select your images if you have followed the [previously mentioned structure](https://github.com/CoffeeSanVT/YAPS/wiki/Starter-Guide#preparing-theimages), YAPS will automatically configure your model, leaving you only to set up your shortcuts or triggers
-
 Your model will now appear on the screen within your scene, on the bottom of the screen, you will find a bar containing each panel you can configure your model
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
 

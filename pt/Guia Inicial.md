@@ -1,37 +1,15 @@
-## Preparando As Imagens
-Antes de começar a usar o YAPS e importante organizar suas imagens para o programa conseguir configurar tudo automaticamente, para isso o nome das imagens deve seguir esse padrão `<Nome Da Expressão>_<talking ou silence>`, vc vai colocar o **talking** no final para a imagem de boca aberta e **silence** na imagem de boca fechada. Para as imagens que são o estado padrão você precisar usar **talking** e **silence** sozinhos no nome do arquivo ficaria algo assim
-```
-Imagens do modelo/
-├── talking.png              # Falando (obrigatório)
-├── silence.png              # Calado (obrigatório)
-├── happy_talking.png        
-├── happy_silence.png        
-├── sleepy.png              
-└── ...
-```
->[!NOTE]
->O YAPS tem suporte para esses formatos **png, apng, webp, webm e gif**
+Quando abrir o YAPS para criar seu modelo só precisar clicar no botão de criar e selecionar suas imagens
+![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
 
-o YAPS organiza as emoções dessa forma, se uma imagem não tiver ela vai automaticamente para o **silence**. No exemplo abaixo se você ativar a emoção **sleepy** e falar algo no microfone a imagem que vai aparecer e a padrão do falando ou seja a **talking.png** na configuração da expressão pode marcar para isso não acontece caso queira
-```
-Falando/
-├── default   # talking.png
-└── happy     # happy_talking.png
+Depois disso vai entrar na tela de criação, aqui e onde pode criar suas expressões e falar qual imagem cada uma vai usar, essas imagens podem ser **Gifs, APNG ou webp**
+![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/create-model.png?raw=true)
 
-Silencio/
-├── default   # silence.png
-├── happy     # happy_silence.png
-└── sleepy    # sleepy.png
-```
+No exemplo acima eu nomeei cada imagem com base na expressão que representa e o estado dessa emoção, fazendo isso quando chega na tela de criação o programa já cria suas expressões e configura as imagens dela automaticamente vc só precisa conferir se esta tudo certo, para fazer o setup automático tem q seguir essa regra no nome dos arquivos **`<Nome Da Expressão>_<talking ou silence>`**  para a expressões e para as imagens neutras deve usar nome `talking` para a imagem de boca aberta e `sielence` para a imagem de boca fechada
 
-Se você tem uma imagem de olho fechando e quer usar pra ter uma animação de piscar só precisar adicionar no final do nome do arquivo `_close_eyes` ou `_blink` ficaria algo assim o nome do arquivo `sad_silence_close_eyes.png` então fica como `<Nome da Expressão>_<talking ou silence>_<close_eyes ou blink>`
 >[!TIP]
 >Se precisar deixar seu modelo o mais leve possível ou para você ou um cliente de uma olhada na pagina [Optimização Do Seu Modelo](https://github.com/CoffeeSanVT/YAPS/wiki/Guia-Inicial#preparando-as-imagens) para ter recomendações de resolução para suas imagens e máximo de frames para animações
 
 ## Usando O YAPS
-![menu](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/menu.png?raw=true)
-Quando abrir o programa so vai precisar clicar em create para criar o seu modelo depois selecione suas imagens e se seguiu a [estrutura falada antes](https://github.com/CoffeeSanVT/YAPS/wiki/Guia-Inicial#preparando-as-imagens) o YAPS vai configurar seu modelo automaticamente e você só vai precisar configurar seus atalhos ou resgates.
-
 Agora o seu modelo vai parecer na tela dentro da sua cena na parte inferior da tela tem a barra com cada menu do programa.
 ![scene](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/scene.png?raw=true)
 
