@@ -1,8 +1,14 @@
-YAPS features a WebSocket server that allows other programs such as [Streamer.Bot](https://streamer.bot/) or devices on the same network to trigger actions inside the application, by default, it runs on port 19190.
-Here is the list of functions you can use:
+The YAPS WebSocket server lets programs on the same computer, such as Streamer.bot, control the loaded model. The server is disabled by default.
 
-In the WebSocket section of the settings, you will find a list of commands specific to your model.
+1. In YAPS, open **Settings -> WebSocket Server** and turn on **Enable Server**.
+2. Copy the displayed URL. The default is `ws://127.0.0.1:19167`. If you change the port while the server is running, reconnect the client using the new URL.
+3. Expand **Callable Actions** to see the commands for the loaded model.
+
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)
+
+## Message format
+
+Send one message, such as `get_emotions` or `set_item:hat:true`. Recognized commands return JSON encoded as UTF-8 to all connected clients. The `status` field is `ok` or `error`. Unknown commands are logged and discarded.
 
 ## Commands
 
@@ -17,7 +23,7 @@ Lists the model's emotions
 
 ### `set_emotion:<name>`
 
-Activates or deactivates an emotion functions as a **toggle** by default
+Toggles an emotion by default.
 
 ```
 > set_emotion:happy
@@ -41,7 +47,7 @@ Lists the model's accessories and their visibility status
 
 ### `set_item:<name>`
 
-Activates or deactivates an item's visibility the name must match the one in the scene
+Toggles an accessory's visibility. Use the exact name returned by `get_items`.
 
 ```
 > set_item:hat
@@ -53,7 +59,7 @@ Activates or deactivates an item's visibility the name must match the one in the
 
 ### `get_presets`
 
-Lists the names of the model's saved positions
+Lists the model's saved transform preset names.
 
 ```
 > get_presets
@@ -64,7 +70,7 @@ If no model is loaded, it returns `{"status": "error", "message": "no model load
 
 ### `apply_preset:<name>`
 
-Applies the postion preset
+Applies a transform preset by name, including position, scale, rotation, and horizontal mirroring.
 
 ```
 > apply_preset:CloseUp
@@ -98,7 +104,7 @@ Controls the **horizontal flip** of the model (mirroring the model)
 
 ### `set_position:<axis>:<value>`
 
-Sets the model's position, **one axis at a time**. `axis` can be `x` or `y`, and `value` is a decimal number (in a range: `-1` to `1`).
+Sets the model's position **one axis at a time**. Use `x` for horizontal movement and `y` for vertical movement. Positive values move right on `x` and up on `y`.
 
 ```
 > set_position:x:0.5
@@ -116,7 +122,7 @@ Sets the model's position, **one axis at a time**. `axis` can be `x` or `y`, and
 
 ### `set_rotation:<angle>`
 
-Sets the **model's rotation in degrees** (the value must be between `360` and `-360`).
+Sets the **model's rotation in degrees**. Use a period as the decimal separator.
 
 ```
 > set_rotation:45
@@ -131,7 +137,7 @@ Sets the **model's rotation in degrees** (the value must be between `360` and `-
 
 ### `set_size:<value>`
 
-Sets the **zoom/scale** of the model.
+Sets the model's **scale**. Use `1` for the original size and `1.5` for 150%.
 
 ```
 > set_size:1.5
@@ -144,39 +150,44 @@ Sets the **zoom/scale** of the model.
 {"status": "error", "message": "invalid size value: abc"}
 ```
 
-### Optional values
+### Boolean values
 
-The setters `set_emotion`, `set_item`, and `set_flip` accept an **optional boolean value** after the argument, separated by a colon (`:`)
+- `set_emotion:<name>[:<boolean>]` toggles the emotion when the value is omitted. Use `true` to activate it and `false` to deactivate it if active.
+- `set_item:<name>[:<boolean>]` toggles visibility when the value is omitted. Use `true` to show the item and `false` to hide it.
+- `set_flip[:<boolean>]` toggles horizontal mirroring when the value is omitted. Use `true` to mirror the model and `false` to restore its original orientation.
 
+### Relative adjustments and interpolation
+
+Append `:add` or `:subtract` after the value to adjust position, rotation, or scale relative to its current value. Omit these suffixes to set an absolute value.
+
+To animate the change, append `:interpolate[:<duration>[:<transition>[:<easing>]]]` after the value or after `add` or `subtract`. The defaults are `0.3` seconds, `expo` transition, and `in_out` easing. Use a duration of `0` to apply the change immediately. The response reports the target value as soon as the command is accepted.
+
+- Available transitions include `linear`, `sine`, `quint`, `quart`, `quad`, `expo`, `elastic`, `cubic`, `circ`, `bounce`, `back`, and `spring`.
+- Accepted easing values are `in`, `out`, `in_out`, and `out_in`.
+
+```text
+set_position:x:0.1:add
+set_rotation:15:subtract:interpolate:0.5:sine:out
+set_size:1:interpolate
 ```
-set_emotion:happy:true
-set_item:hat:false
-set_flip:on
-```
 
-## Streamer Bot
-To connect with Streamer.Bot, you need to add YAPS to the connection. To do this, go to `Server/Clients -> Custom WebSocket Clients` then right click on the empty space and click the add button.
+## Streamer.bot
+In Streamer.bot, open **Servers/Clients -> Custom WebSocket Clients** and add a client for YAPS.
 ![streamerBot_connection](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_connection.png?raw=true)
 
-In the Endpoint field, enter the URL shown in the YAPS settings. The default is `ws://127.0.0.1:19190`
+In the **Endpoint** field, paste the URL shown in YAPS. The default is `ws://127.0.0.1:19167`. Connect the client.
 ![streamerBot_client_config](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_client_config.png?raw=true)
 
-Now, to activate something within YAPS, you need to use an `Execute C# Code` sub-action and, inside the `Execute` function, the code should look like this:
-```c#
-using System; 
+Add an **Execute C# Code** sub-action and send one command to the YAPS client. The second argument to `WebsocketSend` is the client index, starting at `0`. Set it to the position of the YAPS client in the list.
 
+```csharp
 public class CPHInline
 {
-    public bool Execute()
-    {
-
-        CPH.WebsocketSend("set_emotion:happy");
-		// Or use this variation if you have other WebSocket clients registered with StreamerBot. The value starts at 0.
-		CPH.WebsocketSend("set_emotion:happy", 0);
-
-        return true;
-    }
+    public bool Execute()
+    {
+        CPH.WebsocketSend("set_emotion:happy:true", 0);
+        return true;
+    }
 }
 ```
 ![streamerBot_websocket_index](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_websocket_index.png?raw=true)
-

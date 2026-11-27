@@ -1,8 +1,14 @@
-O YAPS possui um servidor WebSocket para outros programas poderem interagir com o seu png, como o [Streamer.Bot](https://streamer.bot/), ou dispositivos na mesma rede, possam ativar coisas dentro do programa, por padrão, ele roda na porta 19190.
-Essa e a lista de funções que pode usar:
+O servidor WebSocket do YAPS permite que programas no mesmo computador, como o Streamer.bot, controlem o modelo carregado. O servidor vem desativado por padrão.
 
-Na parte de WebSocket nas configurações tem a lista com os comandos específicos do seu modelo.
+1. No YAPS, abra **Configurações -> Servidor WebSocket** e ligue **Ativar Servidor**.
+2. Copie a URL exibida. O endereço padrão é `ws://127.0.0.1:19167`. Se mudar a porta com o servidor em execução, reconecte o cliente à nova URL.
+3. Expanda **Ações Disponíveis** para ver os comandos do modelo carregado.
+
 ![websocket_callable](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/websocket_callable.png?raw=true)
+
+## Formato das mensagens
+
+Envie por mensagem, como `get_emotions` ou `set_item:hat:true`. Os comandos reconhecidos retornam JSON em UTF-8 para todos os clientes conectados. O campo `status` é `ok` ou `error`. Comandos desconhecidos geram um aviso no log e são descartados.
 
 ## Comandos
 
@@ -41,7 +47,7 @@ Lista os acessórios do modelo e se estão visíveis
 
 ### `set_item:<nome>`
 
-Ativa ou desativa a visibilidade do item, o nome do item precisa ser igual ao da cena
+Ativa ou desativa a visibilidade do acessório. Use o nome exato retornado por `get_items`.
 
 ```
 > set_item:hat
@@ -53,7 +59,7 @@ Ativa ou desativa a visibilidade do item, o nome do item precisa ser igual ao da
 
 ### `get_presets`
 
-Lista os nomes das posições salvas do modelo
+Lista os nomes dos presets de transformação do modelo.
 
 ```
 > get_presets
@@ -64,7 +70,7 @@ Sem modelo carregado retorna `{"status": "error", "message": "no model loaded"}`
 
 ### `apply_preset:<nome>`
 
-Aplica a posição salva
+Aplica um preset de transformação pelo nome, incluindo posição, escala, rotação e espelhamento.
 
 ```
 > apply_preset:CloseUp
@@ -98,7 +104,7 @@ Controla o **flip horizontal** do modelo (espelhamento do modelo)
 
 ### `set_position:<eixo>:<valor>`
 
-Define a posição do modelo em **um eixo por vez**. `eixo` é `x` ou `y`, `valor` é um número decimal (deve ser um valor de `1` a `-1`).
+Define a posição do modelo em **um eixo por vez**. Use `x` para mover na horizontal e `y` para mover na vertical. Valores positivos movem para a direita em `x` e para cima em `y`.
 
 ```
 > set_position:x:0.5
@@ -116,7 +122,7 @@ Define a posição do modelo em **um eixo por vez**. `eixo` é `x` ou `y`, `valo
 
 ### `set_rotation:<ângulo>`
 
-Define a **rotação do modelo em graus** (deve ser um valor de `360` a `-360`)
+Define a **rotação do modelo em graus**. Use ponto como separador decimal.
 
 ```
 > set_rotation:45
@@ -131,7 +137,7 @@ Define a **rotação do modelo em graus** (deve ser um valor de `360` a `-360`)
 
 ### `set_size:<valor>`
 
-Define o **zoom/escala** do modelo
+Define a **escala** do modelo. Use `1` para o tamanho original e `1.5` para 150%.
 
 ```
 > set_size:1.5
@@ -144,38 +150,44 @@ Define o **zoom/escala** do modelo
 {"status": "error", "message": "invalid size value: abc"}
 ```
 
-### Valores opcionais
+### Valores booleanos
 
-Os setters `set_emotion`, `set_item` e `set_flip` aceitam um **valor booleano opcional** após o argumento, separado por `:`:
+- `set_emotion:<nome>[:<booleano>]` alterna a emoção quando o valor é omitido. Use `true` para ativar e `false` para desativar se ela estiver ativa.
+- `set_item:<nome>[:<booleano>]` alterna a visibilidade quando o valor é omitido. Use `true` para mostrar e `false` para ocultar.
+- `set_flip[:<booleano>]` alterna o espelhamento quando o valor é omitido. Use `true` para espelhar e `false` para voltar à orientação original.
 
+### Ajustes relativos e interpolação
+
+Acrescente `:add` ou `:subtract` após o valor para ajustar a posição, a rotação ou a escala em relação ao valor atual. Sem esses sufixos, o valor é absoluto.
+
+Para animar a mudança, acrescente `:interpolate[:<duração>[:<transição>[:<easing>]]]` após o valor ou após `add` ou `subtract`. Os padrões são `0.3` segundo, transição `expo` e easing `in_out`. Use duração `0` para aplicar a mudança imediatamente. A resposta informa o valor de destino assim que o comando é aceito.
+
+- Transições disponíveis incluem `linear`, `sine`, `quint`, `quart`, `quad`, `expo`, `elastic`, `cubic`, `circ`, `bounce`, `back` e `spring`.
+- Valores de easing aceitos são `in`, `out`, `in_out` e `out_in`.
+
+```text
+set_position:x:0.1:add
+set_rotation:15:subtract:interpolate:0.5:sine:out
+set_size:1:interpolate
 ```
-set_emotion:happy:true
-set_item:hat:false
-set_flip:on
-```
 
-## Streamer Bot
-Para conectar com o Streamer.Bot, você precisa adicionar o YAPS à conexão. Para fazer isso, na barra à direita, vá em `Server/Clients -> Custom WebSocket` Clients
+## Streamer.bot
+No Streamer.bot, abra **Servers/Clients -> Custom WebSocket Clients** e adicione um cliente para o YAPS.
 ![streamerBot_connection](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_connection.png?raw=true)
 
-No Endpoint, coloque a URL que aparece nas configurações dentro do YAPS. A padrão é essa: `ws://127.0.0.1:19190`
+No campo **Endpoint**, cole a URL exibida no YAPS. A URL padrão é `ws://127.0.0.1:19167`. Conecte o cliente.
 ![streamerBot_client_config](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_client_config.png?raw=true)
 
-Agora, para ativar algo dentro do YAPS, você precisa usar uma sub-action `Execute C# Code` e, dentro da função `Execute`, o código vai ficar parecido com isso:
-```c#
-using System;  
+Adicione uma subação **Execute C# Code** e envie um comando para o cliente do YAPS. O segundo argumento de `WebsocketSend` é o índice do cliente, começando em `0`. Ajuste esse índice conforme a posição do YAPS na lista.
 
+```csharp
 public class CPHInline
 {
-    public bool Execute()
-    {
-        CPH.WebsocketSend("set_emotion:happy");
-		// Ou use essa variação caso tenha outros clients WebSocket registrados no StreamerBot. O valor começa em 0
-		CPH.WebsocketSend("set_emotion:happy", 0);
-
-        return true;
-    }
+    public bool Execute()
+    {
+        CPH.WebsocketSend("set_emotion:happy:true", 0);
+        return true;
+    }
 }
 ```
 ![streamerBot_websocket_index](https://github.com/CoffeeSanVT/YAPS/blob/main/docs/streamerBot_websocket_index.png?raw=true)
-
